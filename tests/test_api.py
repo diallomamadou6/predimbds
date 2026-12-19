@@ -12,6 +12,12 @@ def test_health():
     assert r.json()["status"] == "ok"
 
 
+def test_version():
+    r = client.get("/version")
+    assert r.status_code == 200
+    assert "version" in r.json()
+
+
 def test_predict_setosa():
     r = client.post("/predict", json=SETOSA)
     assert r.status_code == 200
